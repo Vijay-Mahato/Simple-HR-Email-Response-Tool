@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Email Response Tool - Sparsh Innovators</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>📧 HR Email Response Tool</h1>
+            <p>Send professional responses to job candidates efficiently</p>
+        </div>
+
+        <!-- Main Form - Ab bada aur better! -->
+        <div class="form-container">
+            <form id="emailForm">
+                <!-- Status Selection - Enhanced Radio Buttons -->
+                <div class="form-group">
+                    <label class="required">Candidate Status:</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="status" value="selected" required>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">
+                                <strong>✅ Selected</strong>
+                                <small>Send congratulations email</small>
+                            </span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="status" value="rejected" required>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">
+                                <strong>❌ Rejected</strong>
+                                <small>Send polite rejection email</small>
+                            </span>
+                        </label>
+                    </div>
+                    <span class="error-message" id="status-error"></span>
+                </div>
+
+                <!-- Candidate Name Input - Bada size -->
+                <div class="form-group">
+                    <label for="candidate_name" class="required">
+                        <span class="label-icon">👤</span> Candidate Full Name
+                    </label>
+                    <input 
+                        type="text" 
+                        id="candidate_name" 
+                        name="candidate_name" 
+                        placeholder="Enter candidate's full name (e.g., Rajesh Kumar Sharma)"
+                        required
+                        maxlength="100"
+                    >
+                    <span class="error-message" id="name-error"></span>
+                </div>
+
+                <!-- Candidate Email Input - Bada size -->
+                <div class="form-group">
+                    <label for="candidate_email" class="required">
+                        <span class="label-icon">📧</span> Candidate Email Address
+                    </label>
+                    <input 
+                        type="email" 
+                        id="candidate_email" 
+                        name="candidate_email" 
+                        placeholder="candidate@example.com"
+                        required
+                    >
+                    <span class="error-message" id="email-error"></span>
+                </div>
+
+                <!-- Position Applied Input - Bada size -->
+                <div class="form-group">
+                    <label for="position" class="required">
+                        <span class="label-icon">💼</span> Position Applied For
+                    </label>
+                    <input 
+                        type="text" 
+                        id="position" 
+                        name="position" 
+                        placeholder="e.g., Flutter Developer, HR Manager, Software Engineer"
+                        required
+                        maxlength="100"
+                    >
+                    <span class="error-message" id="position-error"></span>
+                </div>
+
+                <!-- NEW: Additional Details Section with Checkboxes -->
+                <div class="form-section">
+                    <h3 class="section-title">📋 Additional Options</h3>
+                    
+                    <!-- Checkbox Group -->
+                    <div class="checkbox-group">
+                        <!-- Checkbox 1: Send Copy to Self -->
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="send_copy" name="send_copy" value="yes">
+                            <span class="checkbox-custom">
+                                <svg class="checkbox-icon" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                            </span>
+                            <span class="checkbox-text">
+                                <strong>Send a copy to myself</strong>
+                                <small>Receive email confirmation in your inbox</small>
+                            </span>
+                        </label>
+
+                        <!-- Checkbox 2: Schedule Interview -->
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="schedule_interview" name="schedule_interview" value="yes">
+                            <span class="checkbox-custom">
+                                <svg class="checkbox-icon" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                            </span>
+                            <span class="checkbox-text">
+                                <strong>Include interview scheduling link</strong>
+                                <small>Add calendar link for selected candidates</small>
+                            </span>
+                        </label>
+
+                        <!-- Checkbox 3: Add to Database -->
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="save_record" name="save_record" value="yes" checked>
+                            <span class="checkbox-custom">
+                                <svg class="checkbox-icon" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                            </span>
+                            <span class="checkbox-text">
+                                <strong>Save candidate record</strong>
+                                <small>Keep track of this candidate in system</small>
+                            </span>
+                        </label>
+
+                        <!-- Checkbox 4: Priority -->
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="priority" name="priority" value="yes">
+                            <span class="checkbox-custom">
+                                <svg class="checkbox-icon" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                            </span>
+                            <span class="checkbox-text">
+                                <strong>Mark as priority candidate</strong>
+                                <small>Flag this candidate for immediate follow-up</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Action Buttons - Bigger & Better -->
+                <div class="button-group">
+                    <button type="button" id="previewBtn" class="btn btn-secondary">
+                        <span class="btn-icon">👁️</span>
+                        <span class="btn-text">Preview Email</span>
+                    </button>
+                    <button type="submit" id="sendBtn" class="btn btn-primary">
+                        <span class="btn-icon">📤</span>
+                        <span class="btn-text">Send Email</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Preview Section - Enhanced -->
+        <div id="previewSection" class="preview-section" style="display: none;">
+            <div class="preview-header">
+                <h3>📋 Email Preview</h3>
+                <button type="button" id="closePreview" class="close-btn">✕</button>
+            </div>
+            <div class="preview-content">
+                <div class="preview-field">
+                    <strong>📧 To:</strong> <span id="preview-to"></span>
+                </div>
+                <div class="preview-field">
+                    <strong>📌 Subject:</strong> <span id="preview-subject"></span>
+                </div>
+                <div class="preview-field">
+                    <strong>💬 Message:</strong>
+                    <pre id="preview-body"></pre>
+                </div>
+                <div class="preview-field" id="preview-options" style="display: none;">
+                    <strong>⚙️ Additional Options:</strong>
+                    <ul id="preview-options-list"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Message Section -->
+        <div id="statusMessage" class="status-message" style="display: none;"></div>
+    </div>
+
+    <!-- Enhanced JavaScript -->
+    <script>
+        // Get form and button elements
+        const form = document.getElementById('emailForm');
+        const previewBtn = document.getElementById('previewBtn');
+        const sendBtn = document.getElementById('sendBtn');
+        const previewSection = document.getElementById('previewSection');
+        const statusMessage = document.getElementById('statusMessage');
+        const closePreviewBtn = document.getElementById('closePreview');
+
+        // Close preview button handler
+        closePreviewBtn.addEventListener('click', function() {
+            previewSection.style.display = 'none';
+        });
+
+        // Form validation function
+        function validateForm() {
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+            let isValid = true;
+
+            const candidateName = document.getElementById('candidate_name').value.trim();
+            const candidateEmail = document.getElementById('candidate_email').value.trim();
+            const position = document.getElementById('position').value.trim();
+            const status = document.querySelector('input[name="status"]:checked');
+
+            if (!status) {
+                document.getElementById('status-error').textContent = 'कृपया status select करें (Please select status)';
+                isValid = false;
+            }
+
+            if (candidateName === '') {
+                document.getElementById('name-error').textContent = 'नाम जरूरी है (Name is required)';
+                isValid = false;
+            } else if (candidateName.length < 2) {
+                document.getElementById('name-error').textContent = 'नाम कम से कम 2 characters का होना चाहिए';
+                isValid = false;
+            }
+
+            const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (candidateEmail === '') {
+                document.getElementById('email-error').textContent = 'Email जरूरी है (Email is required)';
+                isValid = false;
+            } else if (!emailRegex.test(candidateEmail)) {
+                document.getElementById('email-error').textContent = 'Valid email address दर्ज करें (Enter valid email)';
+                isValid = false;
+            }
+
+            if (position === '') {
+                document.getElementById('position-error').textContent = 'Position जरूरी है (Position is required)';
+                isValid = false;
+            } else if (position.length < 2) {
+                document.getElementById('position-error').textContent = 'Position कम से कम 2 characters की होनी चाहिए';
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Get form data including checkboxes
+        function getFormData() {
+            return {
+                candidate_name: document.getElementById('candidate_name').value.trim(),
+                candidate_email: document.getElementById('candidate_email').value.trim(),
+                position: document.getElementById('position').value.trim(),
+                status: document.querySelector('input[name="status"]:checked')?.value,
+                send_copy: document.getElementById('send_copy').checked,
+                schedule_interview: document.getElementById('schedule_interview').checked,
+                save_record: document.getElementById('save_record').checked,
+                priority: document.getElementById('priority').checked
+            };
+        }
+
+        // Show status message
+        function showMessage(message, isSuccess) {
+            statusMessage.textContent = message;
+            statusMessage.className = 'status-message ' + (isSuccess ? 'success' : 'error');
+            statusMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        // Preview button handler
+        previewBtn.addEventListener('click', async function() {
+            if (!validateForm()) {
+                showMessage('कृपया सभी fields सही से भरें (Please fill all fields correctly)', false);
+                return;
+            }
+
+            try {
+                previewBtn.disabled = true;
+                previewBtn.querySelector('.btn-text').textContent = 'Loading...';
+
+                const response = await fetch('/preview', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(getFormData())
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('preview-to').textContent = data.preview.to;
+                    document.getElementById('preview-subject').textContent = data.preview.subject;
+                    document.getElementById('preview-body').textContent = data.preview.body;
+                    
+                    // Show selected options
+                    const formData = getFormData();
+                    const options = [];
+                    if (formData.send_copy) options.push('Send copy to myself');
+                    if (formData.schedule_interview) options.push('Include interview scheduling link');
+                    if (formData.save_record) options.push('Save candidate record');
+                    if (formData.priority) options.push('Mark as priority candidate');
+                    
+                    if (options.length > 0) {
+                        const optionsList = document.getElementById('preview-options-list');
+                        optionsList.innerHTML = options.map(opt => `<li>✓ ${opt}</li>`).join('');
+                        document.getElementById('preview-options').style.display = 'block';
+                    } else {
+                        document.getElementById('preview-options').style.display = 'none';
+                    }
+                    
+                    previewSection.style.display = 'block';
+                    previewSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    showMessage(data.message, false);
+                }
+            } catch (error) {
+                showMessage('Preview generation failed: ' + error.message, false);
+            } finally {
+                previewBtn.disabled = false;
+                previewBtn.querySelector('.btn-text').textContent = 'Preview Email';
+            }
+        });
+
+        // Form submit handler
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                showMessage('कृपया सभी fields सही से भरें (Please fill all fields correctly)', false);
+                return;
+            }
+
+            const confirmSend = confirm('क्या आप यह email भेजना चाहते हैं? (Do you want to send this email?)');
+            if (!confirmSend) return;
+
+            try {
+                sendBtn.disabled = true;
+                sendBtn.querySelector('.btn-text').textContent = 'Sending...';
+
+                const response = await fetch('/send-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(getFormData())
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('✅ ' + data.message, true);
+                    form.reset();
+                    previewSection.style.display = 'none';
+                } else {
+                    showMessage('❌ ' + data.message, false);
+                }
+            } catch (error) {
+                showMessage('Email sending failed: ' + error.message, false);
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.querySelector('.btn-text').textContent = 'Send Email';
+            }
+        });
+
+        // Real-time validation
+        document.getElementById('candidate_name').addEventListener('input', function() {
+            if (this.value.trim().length >= 2) {
+                document.getElementById('name-error').textContent = '';
+            }
+        });
+
+        document.getElementById('candidate_email').addEventListener('input', function() {
+            const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (emailRegex.test(this.value.trim())) {
+                document.getElementById('email-error').textContent = '';
+            }
+        });
+
+        document.getElementById('position').addEventListener('input', function() {
+            if (this.value.trim().length >= 2) {
+                document.getElementById('position-error').textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>
